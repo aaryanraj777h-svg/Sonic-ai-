@@ -1,4 +1,4 @@
-name: Build Sonic APK
+          name: Build Sonic APK
 
 on:
   workflow_dispatch:
@@ -32,6 +32,8 @@ jobs:
           java-version: 17
 
       - uses: android-actions/setup-android@v3
+        with:
+          packages: 'platform-tools platforms;android-34 build-tools;34.0.0'
 
       - uses: gradle/actions/setup-gradle@v4
         with:
@@ -52,3 +54,4 @@ jobs:
           tag_name: build-${{ github.run_number }}
           name: Sonic APK build ${{ github.run_number }}
           files: proj/app/build/outputs/apk/debug/app-debug.apk
+          
